@@ -1,0 +1,13 @@
+# MATLAB generated files
+*.asv
+*.m~
+
+# Data files (too large for git, share separately)
+data/*.mat
+
+# MATLAB figures
+*.fig
+
+# OS files
+.DS_Store
+Thumbs.db
