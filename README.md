@@ -113,6 +113,76 @@ Weights are frozen at their final learned values (`w_final`). A clean pass is pe
 
 ## Results
 
+### Figures
+
+#### Figure 1 — Time-Domain Signals
+![Time domain signals](figures/fig1_time_domain_signals.png)
+
+> Three signals shown over 1.5 s: clean music (blue), contaminated microphone inside the helicopter (red), and noise reference near the motor (black).
+
+---
+
+#### Figure 2 — Frequency Spectra
+![Frequency spectra](figures/fig2_frequency_spectra.png)
+
+> The spectra of the helicopter noise and music **completely overlap** across the entire frequency range — this is why classical filters fail.
+
+---
+
+#### Figure 3 — High-Pass Butterworth Filter (4th order, 1 kHz)
+![High-pass filter result](figures/fig3_highpass_filter_result.png)
+
+> Even after cutting frequencies below 1 kHz, the filtered signal (red) still diverges significantly from the clean music (blue) due to spectral overlap.
+
+---
+
+#### Figure 4 — Simple Subtraction (Time Domain)
+![Subtraction time domain](figures/fig4_subtraction_time.png)
+
+> `Son_Sous = Micro_1 − Micro_2`. The result (red) does not match the music (blue) because the noise transfer function between the two microphones is unknown.
+
+---
+
+#### Figure 5 — Simple Subtraction (Frequency Domain)
+![Subtraction spectrum](figures/fig5_subtraction_spectrum.png)
+
+> Spectral comparison shows the subtraction result still differs significantly from the reference music.
+
+---
+
+#### Figure 6 — LMS Learning Curve (Squared Error)
+![LMS learning curve](figures/fig6_lms_learning_curve.png)
+
+> The instantaneous squared error decreases as the LMS filter adapts its weights, converging toward the clean music signal.
+
+---
+
+#### Figure 7 — LMS Coefficient Evolution
+![LMS coefficients](figures/fig7_lms_coefficients.png)
+
+> The three filter weights (`w₁`, `w₂`, `w₃`) stabilize after approximately **1.5 seconds**, indicating the filter has converged and learned the noise transfer path.
+
+---
+
+#### Figure 8 — LMS Learning Phase Result
+![LMS learning result](figures/fig8_lms_learning_result.png)
+
+> During learning, `Music_lms_1` (red) progressively aligns with `Music_parfait` (blue), separating from the noisy `Micro_1` (green).
+
+---
+
+#### Figure 9 — LMS Estimation Phase Result
+![LMS estimation result](figures/fig9_lms_estimation_result.png)
+
+> Using the final frozen weights, `Music_lms_2` (red) shows the best reconstruction of the clean music signal — the closest match to `Music_parfait` (blue).
+
+---
+
+#### Figure 10 — Error Comparison (All 5 Methods)
+![Error comparison](figures/fig10_error_comparison.png)
+
+---
+
 ### Relative Error Comparison
 
 $$\varepsilon = \frac{\sum_{n}(s(n) - \text{Music\_parfait}(n))^2}{\sum_{n}\text{Music\_parfait}(n)^2}$$
