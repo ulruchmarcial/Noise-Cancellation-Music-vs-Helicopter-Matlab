@@ -5,6 +5,12 @@
 # Data files (too large for git, share separately)
 data/*.mat
 
+# Source code (private)
+src/
+
+# Documentation / reports (private)
+docs/
+
 # MATLAB figures
 *.fig
 

@@ -1,7 +1,6 @@
 # Noise Cancellation: Music vs Helicopter 🎵🚁
 
-> **GEI-1055 — Signaux et systèmes linéaires | UQTR, Automne 2025**  
-> **Score : 98 / 100**
+> **GEI-1055 — Signaux et systèmes linéaires | UQTR, Automne 2025**
 
 Adaptive interference cancellation system that isolates music from helicopter engine noise using the **LMS (Least Mean Squares)** algorithm — implemented from scratch in MATLAB.
 
@@ -211,13 +210,14 @@ $$\varepsilon = \frac{\sum_{n}(s(n) - \text{Music\_parfait}(n))^2}{\sum_{n}\text
 noise-cancellation-helicopter-music/
 ├── README.md
 ├── src/
-│   └── noise_canceller_lms.m     # Full MATLAB implementation
+│   ├── noise_canceller_lms.m     # Full MATLAB implementation (interactive)
+│   └── export_figures.m          # Exports all 10 figures to figures/
 ├── data/
 │   └── GEI1055_Data_misession_2025.mat   # Signal data (not tracked by git)
 ├── docs/
 │   └── ProjetMiSession_GEI_1055_NoiseCanceller_2025_VF.pdf   # Full report
 └── figures/
-    └── (add MATLAB-exported figures here)
+    └── fig1_time_domain_signals.png … fig10_error_comparison.png
 ```
 
 > **Note:** The `.mat` data file is not tracked by Git (see `.gitignore`). Place it in the `data/` folder before running the script.
@@ -246,7 +246,7 @@ noise-cancellation-helicopter-music/
    noise_canceller_lms
    ```
 
-4. The script will generate **9 figures** and print the relative error summary to the console.
+4. The script will generate **9 interactive figures** and print the relative error summary to the console. Run `export_figures.m` to export all **10 figures** (including the error comparison bar chart) to the `figures/` folder.
 
 ### Expected Console Output
 ```
@@ -289,4 +289,3 @@ LMS was chosen for this project due to its simplicity and sufficient convergence
 **Course:** GEI-1055 Signaux et systèmes linéaires  
 **Institution:** Université du Québec à Trois-Rivières (UQTR)  
 **Semester:** Automne 2025  
-**Grade:** 98 / 100
